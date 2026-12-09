@@ -115,11 +115,12 @@ function style(t: ResolvedTheme) {
     'panel.indent_guide_active': n.subtle.hex,
     'panel.indent_guide_hover': n.muted.hex,
     'pane.focused_border': accent.base.hex,
-    'pane_group.border': n.border.hex,
+    'pane_group.border': t.ui.paneDivider.hex,
     'drop_target.background': alpha(accent.base, 0.2),
 
-    border: n.border.hex,
-    'border.variant': n.border.hex,
+    // Zed uses the same color for dock boundaries and tab outlines.
+    border: t.ui.paneDivider.hex,
+    'border.variant': t.ui.paneDivider.hex,
     'border.focused': accent.base.hex,
     'border.selected': accent.base.hex,
     'border.transparent': CLEAR,

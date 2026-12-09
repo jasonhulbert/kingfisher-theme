@@ -29,7 +29,9 @@ const MUTED_TEXT = 4.5;
 function anchors(t: ResolvedTheme) {
   const n = t.neutral;
   // Light: cards sit lighter than the page. surface-3 would have to match surface-2, so it is left out.
-  const surfaces = t.appearance === 'light' ? [n.bg, n.raised, n.raised] : [n.bg, n.surface, n.line, n.line];
+  // The Dark conversation and workspace use the first surface above the page.
+  const darkWorkspace = t.muted ? n.surface : n.bg;
+  const surfaces = t.appearance === 'light' ? [n.bg, n.raised, n.raised] : [n.bg, darkWorkspace, n.line, n.line];
   const steps = Array.from({ length: 21 }, (_, i) => mix(n.subtle, n.muted, i / 20));
   const faint = steps.find((c) => surfaces.every((s) => contrast(c, s) >= MUTED_TEXT)) ?? n.muted;
   return {
@@ -168,7 +170,15 @@ export function colors(name: string, themes: ResolvedTheme[]) {
     ...(light && { light: mode(light) }),
     ...(dark && { dark: mode(dark) }),
   });
-  for (const t of themes) onlyPalette(theme.inputs[t.appearance] as Record<string, string>, t);
+  for (const t of themes) {
+    const inputs = theme.inputs[t.appearance] as Record<string, string>;
+    onlyPalette(inputs, t);
+    if (t.ui.claudeBorderInk) {
+      // Claude uses this stop for every neutral border, primary buttons, and light-mode body text.
+      const stop = t.appearance === 'dark' ? 'gray-0' : 'gray-900';
+      inputs[stop] = t.ui.claudeBorderInk.hex;
+    }
+  }
   const refused = checkColors(theme).filter((p) => p.startsWith("Desktop won't paint"));
   if (refused.length) throw new Error(`${name}: ${refused.join('\n')}`);
   return theme;

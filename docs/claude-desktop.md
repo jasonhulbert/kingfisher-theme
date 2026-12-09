@@ -30,7 +30,13 @@ claude plugin install kingfisher-muted@kingfisher
 
 ## Update
 
-After `git pull`, run `/reload-plugins` in the Code tab, or start a new session.
+After `git pull`, update the installed mod from the repository's local marketplace.
+
+```bash
+claude plugin update kingfisher@kingfisher
+```
+
+If you installed Kingfisher Muted, use `kingfisher-muted@kingfisher` instead. Start a new Code session to load the updated theme.
 
 ## How the colors are made
 

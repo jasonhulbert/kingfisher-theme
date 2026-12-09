@@ -69,7 +69,7 @@ function chrome(t: ResolvedTheme) {
   return {
     accent: t.ui.accent.base.hex,
     accentSource: 'custom',
-    contrast: CONTRAST[t.appearance],
+    contrast: t.ui.codexContrast ?? CONTRAST[t.appearance],
     ink: t.neutral.fg.hex,
     // Opaque, so the desktop behind the window doesn't tint the surface.
     opaqueWindows: true,

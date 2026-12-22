@@ -21,6 +21,9 @@ import { json, type Adapter, type OutputFile } from './types.ts';
 /** The design system's floor for `text-muted` on every surface. */
 const MUTED_TEXT = 4.5;
 
+/** Claude's renderer checks this dark gray pair in addition to the vendored contrast checks. */
+const DARK_GRAY_CONTRAST = 1.8;
+
 /**
  * The page, then cards, panels and menus, each as light or lighter. Faint
  * text moves from `subtle` toward `muted` only as far as that floor needs.
@@ -177,6 +180,13 @@ export function colors(name: string, themes: ResolvedTheme[]) {
       // Claude uses this stop for every neutral border, primary buttons, and light-mode body text.
       const stop = t.appearance === 'dark' ? 'gray-0' : 'gray-900';
       inputs[stop] = t.ui.claudeBorderInk.hex;
+    }
+  }
+  if (dark) {
+    const inputs = theme.inputs.dark as Record<string, string>;
+    const ratio = contrast(fromHex(inputs['gray-0']!), fromHex(inputs['gray-550']!));
+    if (ratio < DARK_GRAY_CONTRAST) {
+      throw new Error(`${name}: Claude Dark gray-0 and gray-550 need ${DARK_GRAY_CONTRAST}:1 contrast. Got ${ratio.toFixed(2)}:1.`);
     }
   }
   const refused = checkColors(theme).filter((p) => p.startsWith("Desktop won't paint"));

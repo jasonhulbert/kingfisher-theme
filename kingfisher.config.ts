@@ -10,7 +10,7 @@ import { defineTheme } from './src/config.ts';
 export default defineTheme({
   name: 'Kingfisher',
   author: 'Jason Hulbert',
-  version: '0.1.1',
+  version: '0.1.2',
   description: 'A palette taken from the oriental dwarf kingfisher.',
   publisher: 'kingfisher',
   repository: 'https://github.com/jasonhulbert/kingfisher-theme',
@@ -60,7 +60,7 @@ export default defineTheme({
       muted: false,
       neutral: { bg: 0.165, surface: 0.19, line: 0.2, raised: 0.22, border: 0.28, subtle: 0.61, muted: 0.73, fg: 0.91 },
       paneDivider: 0.235,
-      claudeBorderInk: '#828385',
+      claudeBorderInk: '#b6b7b9',
       codexContrast: 40,
       neutralChroma: 1,
       accent: { lightness: 0.735, chroma: 1, brightStep: 0.07 },

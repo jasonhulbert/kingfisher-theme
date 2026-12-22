@@ -7,7 +7,7 @@ Kingfisher for VS Code is one extension with four color themes: Kingfisher Light
 Run this from the repository root. It copies the extension into VS Code's extensions folder:
 
 ```bash
-cp -R dist/vscode ~/.vscode/extensions/kingfisher.kingfisher-theme-0.1.0
+cp -R dist/vscode ~/.vscode/extensions/kingfisher.kingfisher-theme-0.1.1
 ```
 
 Restart VS Code. Run Preferences: Color Theme from the Command Palette, and pick a Kingfisher theme.

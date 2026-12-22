@@ -1,6 +1,6 @@
 id = "kingfisher"
 name = "Kingfisher"
-version = "0.1.0"
+version = "0.1.1"
 schema_version = 1
 authors = ["Jason Hulbert"]
 description = "A palette taken from the oriental dwarf kingfisher."

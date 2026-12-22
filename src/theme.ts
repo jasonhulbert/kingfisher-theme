@@ -3,7 +3,7 @@
  * variant. The `ResolvedTheme` type is the contract every adapter builds from.
  */
 
-import { oklch, type Color } from './color.ts';
+import { fromHex, oklch, type Color } from './color.ts';
 import {
   ANSI_NAMES, MARKDOWN_ROLES, NEUTRALS, STATUS_ROLES, SYNTAX_ROLES, VCS_ROLES,
   type AnsiName, type Appearance, type FontStyle, type MarkdownRole, type NeutralName,
@@ -46,6 +46,9 @@ export interface ResolvedTheme {
     onAccent: Color;
     cursor: Color;
     link: Color;
+    paneDivider: Color;
+    claudeBorderInk?: Color;
+    codexContrast?: number;
     /** Opaque selection color. Use `translucent()` where the app layers highlights. */
     selection: Color;
   };
@@ -139,6 +142,9 @@ export function resolveTheme<H extends string>(config: ThemeConfig<H>, variantId
       onAccent: dark ? neutral.bg : neutralAt(0.995),
       cursor: hue(roles.ui.cursor).base,
       link: hue(roles.ui.link).base,
+      paneDivider: neutralAt(v.paneDivider ?? v.neutral.border),
+      ...(v.claudeBorderInk === undefined ? {} : { claudeBorderInk: fromHex(v.claudeBorderInk) }),
+      ...(v.codexContrast === undefined ? {} : { codexContrast: v.codexContrast }),
       selection: oklch(v.selection.lightness, v.selection.chroma, selectionHue),
     },
     status: pick(STATUS_ROLES, (r) => hue(roles.status[r])),

@@ -56,6 +56,12 @@ export interface VariantConfig {
   muted: boolean;
   /** OKLCH lightness of each neutral step. */
   neutral: Record<NeutralName, number>;
+  /** OKLCH lightness for pane dividers. Defaults to the neutral border. */
+  paneDivider?: number;
+  /** Optional replacement for Claude's shared neutral that colors borders and primary buttons. */
+  claudeBorderInk?: string;
+  /** Optional desktop contrast setting on Codex's 0 to 100 scale. */
+  codexContrast?: number;
   /** Multiplier on the appearance's neutral chroma. */
   neutralChroma: number;
   accent: {

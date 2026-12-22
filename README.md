@@ -16,7 +16,7 @@ src/adapters/*.ts      one adapter per app turns the resolved themes into that a
 dist/<app>/            built theme files, committed so a clone needs no build
 ```
 
-The config never names an app, and the adapters never name a hue. Adapters read semantic roles, such as `ui.accent`, `syntax.keyword`, or `status.error`. A change in the config therefore reaches every app.
+Adapters read semantic roles such as `ui.accent`, `syntax.keyword`, and `status.error` from the shared palette. Variants can also tune app-specific settings such as Codex contrast and Claude's shared border color.
 
 Colors are defined in OKLCH. Each hue has a hue angle and a chroma. Each variant sets the lightness of the neutral steps and the accents. Colors outside the sRGB gamut keep their lightness and hue, and lose chroma until they fit.
 
